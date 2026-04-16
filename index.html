@@ -557,6 +557,68 @@ body.role-recepcion .hide-recepcion { display: none !important; }
 
   /* Footer */
   .stryv-footer { font-size: 10.5px; padding: 12px 16px; line-height: 1.5; }
+
+  /* Modals: full-width with proper padding */
+  .modal-overlay { padding: 10px; align-items: flex-start; padding-top: 20px; }
+  .modal { max-width: 100%; width: 100%; max-height: 92vh; border-radius: 14px; }
+  .modal-header { padding: 16px 18px; }
+  .modal-title { font-size: 15px; }
+  .modal-subtitle { font-size: 11px; }
+  .modal-body { padding: 16px 18px; }
+  .modal-footer { padding: 12px 18px; flex-wrap: wrap; gap: 8px; }
+  .modal-footer .action-btn { flex: 1; min-width: 100px; text-align: center; justify-content: center; }
+
+  /* Signature area smaller */
+  .signature-area { height: 140px; }
+  .signature-clear { font-size: 10px; padding: 3px 8px; top: 6px; right: 6px; }
+
+  /* PDF preview smaller */
+  .pdf-preview { padding: 14px 16px; font-size: 10.5px; max-height: 220px; }
+  .pdf-preview h4 { font-size: 12px; }
+  .pdf-preview .pdf-header .brand { font-size: 13px; letter-spacing: 4px; }
+
+  /* WhatsApp container fits */
+  .whatsapp-container { padding: 14px 10px; }
+  .whatsapp-bubble { max-width: 92%; font-size: 12px; }
+
+  /* Pay link box wraps */
+  .pay-link-box { flex-wrap: wrap; padding: 12px; }
+  .pay-link-url { font-size: 10.5px; }
+
+  /* Product pills wrap better */
+  .product-pill { font-size: 10.5px; padding: 4px 9px; }
+
+  /* Note fields readable */
+  .note-field-value { font-size: 12px; padding: 9px 11px; }
+
+  /* Statement rows stack on very small screens */
+  .statement-row { flex-wrap: wrap; gap: 6px; }
+  .statement-total { flex-wrap: wrap; gap: 6px; font-size: 12.5px; }
+
+  /* Role switcher comfortable */
+  .role-switcher { padding: 8px 18px 12px; }
+  .role-switcher-select { padding: 9px 10px; font-size: 12.5px; }
+
+  /* Hamburger button positioned to avoid overlap */
+  .mobile-menu-toggle {
+    top: 10px; left: 10px;
+    width: 40px; height: 40px;
+    font-size: 17px;
+  }
+
+  /* Prevent user badge from crowding */
+  .user-badge { margin: 24px 20px 20px; }
+
+  /* Top actions: 2 per row at most */
+  .top-actions { gap: 6px; }
+  .top-actions .btn { flex: 1 1 auto; min-width: 120px; justify-content: center; }
+
+  /* Chart bar labels don't overflow */
+  .chart-bar::after { font-size: 9px; bottom: -18px; }
+
+  /* Client name in tables doesn't cramp */
+  .table td strong { font-weight: 600; }
+  .avatar-sm { width: 28px; height: 28px; font-size: 10.5px; margin-right: 6px; }
 }
 
 /* ============ TABLET ============ */
@@ -567,6 +629,25 @@ body.role-recepcion .hide-recepcion { display: none !important; }
   .content-grid { grid-template-columns: 1fr; }
   .settings-grid { grid-template-columns: 1fr; }
   .treatment-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============ EXTRA SMALL (iPhone SE, narrow phones) ============ */
+@media (max-width: 380px) {
+  .main { padding: 58px 12px 16px; }
+  .stats-row { grid-template-columns: 1fr; }
+  .top-actions .btn { min-width: 100%; }
+  .page-title { font-size: 17px; }
+  .card { padding: 14px 14px; }
+  .stat-value { font-size: 20px; }
+  .client-meta { font-size: 11px; }
+  .action-bar { flex-direction: column; }
+  .action-bar .action-btn { width: 100%; justify-content: center; }
+  .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .modal-header { padding: 14px 14px; }
+  .modal-body { padding: 14px 14px; }
+  .modal-footer { padding: 10px 14px; }
+  .whatsapp-bubble { font-size: 11.5px; }
+  .product-pill { font-size: 10px; padding: 3px 8px; }
 }
 </style>
 </head>
@@ -998,11 +1079,11 @@ body.role-recepcion .hide-recepcion { display: none !important; }
           <div class="card">
             <div class="card-header"><div class="card-title">Cobros de hoy</div><div class="card-action">Exportar →</div></div>
             <table style="width: 100%;">
-              <tr style="border-bottom: 1px solid var(--border-soft);"><td style="padding: 12px 0;"><strong>Daniela Torres</strong><div style="font-size: 11.5px; color: var(--text-soft); margin-top: 2px;">Facial Premium · 13:42 hrs</div></td><td style="padding: 12px 0; text-align: right;"><div style="font-weight: 600;">$1,200</div><div style="font-size: 11px; color: var(--text-soft);">Tarjeta</div></td><td style="padding: 12px 0; text-align: right;"><span class="badge badge-success">Pagado</span></td></tr>
-              <tr style="border-bottom: 1px solid var(--border-soft);"><td style="padding: 12px 0;"><strong>Fernanda Castro</strong><div style="font-size: 11.5px; color: var(--text-soft); margin-top: 2px;">Radiofrecuencia · 12:15 hrs</div></td><td style="padding: 12px 0; text-align: right;"><div style="font-weight: 600;">$700</div><div style="font-size: 11px; color: var(--text-soft);">Link de pago</div></td><td style="padding: 12px 0; text-align: right;"><span class="badge badge-success">Pagado</span></td></tr>
-              <tr style="border-bottom: 1px solid var(--border-soft);"><td style="padding: 12px 0;"><strong>Regina López</strong><div style="font-size: 11.5px; color: var(--text-soft); margin-top: 2px;">Paquete 6 sesiones · 11:30 hrs</div></td><td style="padding: 12px 0; text-align: right;"><div style="font-weight: 600;">$6,600</div><div style="font-size: 11px; color: var(--text-soft);">Link enviado</div></td><td style="padding: 12px 0; text-align: right;"><span class="badge badge-warning">Pendiente</span></td></tr>
-              <tr style="border-bottom: 1px solid var(--border-soft);"><td style="padding: 12px 0;"><strong>Carolina Mendoza</strong><div style="font-size: 11.5px; color: var(--text-soft); margin-top: 2px;">Radiofrecuencia · 10:20 hrs</div></td><td style="padding: 12px 0; text-align: right;"><div style="font-weight: 600;">$700</div><div style="font-size: 11px; color: var(--text-soft);">Efectivo</div></td><td style="padding: 12px 0; text-align: right;"><span class="badge badge-success">Pagado</span></td></tr>
-              <tr><td style="padding: 12px 0;"><strong>Paula Rojas</strong><div style="font-size: 11.5px; color: var(--text-soft); margin-top: 2px;">Microdermoabrasión · 10:05 hrs</div></td><td style="padding: 12px 0; text-align: right;"><div style="font-weight: 600;">$550</div><div style="font-size: 11px; color: var(--text-soft);">Transferencia</div></td><td style="padding: 12px 0; text-align: right;"><span class="badge badge-success">Pagado</span></td></tr>
+              <tr style="border-bottom: 1px solid var(--border-soft);"><td style="padding: 12px 0;"><strong>Daniela Torres</strong><div style="font-size: 11.5px; color: var(--text-soft); margin-top: 2px;">Dermapen · 13:42 hrs</div></td><td style="padding: 12px 0; text-align: right;"><div style="font-weight: 600;">$1,200</div><div style="font-size: 11px; color: var(--text-soft);">Tarjeta</div></td><td style="padding: 12px 0; text-align: right;"><span class="badge badge-success">Pagado</span></td></tr>
+              <tr style="border-bottom: 1px solid var(--border-soft);"><td style="padding: 12px 0;"><strong>Fernanda Castro</strong><div style="font-size: 11.5px; color: var(--text-soft); margin-top: 2px;">Limpieza Hidratante · 12:15 hrs</div></td><td style="padding: 12px 0; text-align: right;"><div style="font-weight: 600;">$800</div><div style="font-size: 11px; color: var(--text-soft);">Link de pago</div></td><td style="padding: 12px 0; text-align: right;"><span class="badge badge-success">Pagado</span></td></tr>
+              <tr style="border-bottom: 1px solid var(--border-soft);"><td style="padding: 12px 0;"><strong>Regina López</strong><div style="font-size: 11.5px; color: var(--text-soft); margin-top: 2px;">Paquete Rejuvenecimiento 5 · 11:30 hrs</div></td><td style="padding: 12px 0; text-align: right;"><div style="font-weight: 600;">$3,500</div><div style="font-size: 11px; color: var(--text-soft);">Link enviado</div></td><td style="padding: 12px 0; text-align: right;"><span class="badge badge-warning">Pendiente</span></td></tr>
+              <tr style="border-bottom: 1px solid var(--border-soft);"><td style="padding: 12px 0;"><strong>Carolina Mendoza</strong><div style="font-size: 11.5px; color: var(--text-soft); margin-top: 2px;">Hollywood Peel · 10:20 hrs</div></td><td style="padding: 12px 0; text-align: right;"><div style="font-weight: 600;">$1,000</div><div style="font-size: 11px; color: var(--text-soft);">Efectivo</div></td><td style="padding: 12px 0; text-align: right;"><span class="badge badge-success">Pagado</span></td></tr>
+              <tr><td style="padding: 12px 0;"><strong>Paula Rojas</strong><div style="font-size: 11.5px; color: var(--text-soft); margin-top: 2px;">Tratamiento HI-FU · 10:05 hrs</div></td><td style="padding: 12px 0; text-align: right;"><div style="font-weight: 600;">$800</div><div style="font-size: 11px; color: var(--text-soft);">Transferencia</div></td><td style="padding: 12px 0; text-align: right;"><span class="badge badge-success">Pagado</span></td></tr>
             </table>
           </div>
         </div>
@@ -1016,8 +1097,8 @@ body.role-recepcion .hide-recepcion { display: none !important; }
           </div>
           <div class="card">
             <div class="card-header"><div class="card-title">Pendientes de cobro</div></div>
-            <div class="session"><div class="session-info"><div class="session-title">Regina López · $6,600</div><div class="session-meta">Paquete Facial Premium · 2 días</div></div><button class="action-btn" style="padding: 6px 10px; font-size: 11px;">Reenviar</button></div>
-            <div class="session"><div class="session-info"><div class="session-title">Adriana Núñez · $1,200</div><div class="session-meta">Facial Premium · 5 días</div></div><button class="action-btn" style="padding: 6px 10px; font-size: 11px;">Reenviar</button></div>
+            <div class="session"><div class="session-info"><div class="session-title">Regina López · $3,500</div><div class="session-meta">Paquete Rejuvenecimiento 5 · 2 días</div></div><button class="action-btn" style="padding: 6px 10px; font-size: 11px;">Reenviar</button></div>
+            <div class="session"><div class="session-info"><div class="session-title">Adriana Núñez · $1,200</div><div class="session-meta">Hidrafacial · 5 días</div></div><button class="action-btn" style="padding: 6px 10px; font-size: 11px;">Reenviar</button></div>
           </div>
         </div>
       </div>
