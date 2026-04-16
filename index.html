@@ -430,31 +430,110 @@ body.role-recepcion .hide-recepcion { display: none !important; }
 /* Mobile toggle button */
 .mobile-menu-toggle {
   display: none;
-  position: fixed; top: 12px; left: 12px; z-index: 200;
-  width: 42px; height: 42px;
-  background: var(--terracota); color: white;
-  border: none; border-radius: 10px;
+  position: fixed; top: 10px; right: 10px; z-index: 200;
+  width: 40px; height: 40px;
+  background: white; color: var(--terracota);
+  border: 1px solid var(--border);
+  border-radius: 10px;
   cursor: pointer; font-size: 18px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
 }
 .sidebar-overlay {
   display: none;
   position: fixed; inset: 0;
-  background: rgba(0,0,0,0.4); z-index: 90;
+  background: rgba(61, 43, 38, 0.5); z-index: 90;
 }
 .sidebar-overlay.active { display: block; }
 
+/* Mobile top header (app-style) */
+.mobile-header {
+  display: none;
+  position: sticky; top: 0; z-index: 50;
+  background: var(--cream-light);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 56px 12px 16px;
+  justify-content: space-between;
+  align-items: center;
+}
+.mobile-header-brand {
+  font-size: 13px; font-weight: 300;
+  color: var(--terracota); letter-spacing: 5px;
+  text-transform: uppercase;
+}
+.mobile-header-user {
+  font-size: 11px; color: var(--text-soft);
+  text-align: right;
+}
+.mobile-header-user strong { color: var(--text); font-weight: 600; font-size: 12px; display: block; }
+
+/* Mobile bottom tab bar */
+.mobile-tabs {
+  display: none;
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: white;
+  border-top: 1px solid var(--border);
+  z-index: 60;
+  padding: 6px 0 calc(6px + env(safe-area-inset-bottom, 0px));
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.04);
+}
+.mobile-tabs-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+}
+.mobile-tab {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 7px 4px;
+  color: var(--muted);
+  font-size: 10px;
+  cursor: pointer;
+  transition: color 0.15s;
+  background: none; border: none;
+  font-family: inherit;
+}
+.mobile-tab-icon { font-size: 18px; line-height: 1; }
+.mobile-tab.active { color: var(--terracota); font-weight: 600; }
+
+/* Mobile role pills (inline, not dropdown) */
+.mobile-role-bar {
+  display: none;
+  padding: 10px 16px;
+  background: var(--cream-light);
+  border-bottom: 1px solid var(--border-soft);
+  gap: 6px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.mobile-role-pill {
+  padding: 6px 12px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 11.5px;
+  color: var(--text-soft);
+  white-space: nowrap;
+  cursor: pointer;
+  font-family: inherit;
+}
+.mobile-role-pill.active {
+  background: var(--terracota);
+  color: white;
+  border-color: var(--terracota);
+}
+
 /* ============ MOBILE ============ */
 @media (max-width: 768px) {
-  body { font-size: 13.5px; }
+  body { font-size: 14px; }
 
   .mobile-menu-toggle { display: flex; align-items: center; justify-content: center; }
+  .mobile-header { display: flex; }
+  .mobile-tabs { display: block; }
+  .mobile-role-bar { display: flex; }
 
+  /* Hide desktop sidebar by default; show as drawer when open */
   .app { flex-direction: column; min-height: auto; }
-
   .sidebar {
-    position: fixed; top: 0; left: -260px;
-    width: 240px; height: 100vh;
+    position: fixed; top: 0; left: -280px;
+    width: 260px; height: 100vh;
     z-index: 100;
     transition: left 0.25s ease;
     overflow-y: auto;
@@ -462,163 +541,239 @@ body.role-recepcion .hide-recepcion { display: none !important; }
   }
   .sidebar.open { left: 0; }
 
-  .main { padding: 64px 16px 20px; }
+  /* Main content padding accounting for bottom tabs and top header */
+  .main { padding: 0 0 76px 0; background: var(--cream-bg); }
 
+  /* Wrap view content with padding */
+  .view { padding: 16px; }
+
+  /* Top bar: cleaner, 1 primary action */
   .top-bar {
     flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 16px;
+    align-items: stretch;
+    gap: 10px;
+    margin-bottom: 14px;
   }
-  .top-actions { width: 100%; flex-wrap: wrap; }
-  .page-title { font-size: 19px; }
-  .page-subtitle { font-size: 12px; }
+  .top-actions { width: 100%; flex-wrap: wrap; gap: 8px; }
+  .top-actions .btn {
+    flex: 1 1 auto;
+    min-height: 40px;
+    min-width: 44%;
+    justify-content: center;
+    font-size: 13px;
+  }
+  .page-title { font-size: 20px; line-height: 1.2; }
+  .page-subtitle { font-size: 12.5px; margin-top: 2px; }
 
-  /* Stats: 2 columns instead of 4 */
+  /* Stats: 2 columns comfortable */
   .stats-row { grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-  .stat-card { padding: 14px 16px; }
+  .stat-card { padding: 14px 14px; border-radius: 12px; }
   .stat-value { font-size: 22px; }
   .stat-label { font-size: 10px; }
   .stat-sub { font-size: 11px; }
 
-  /* Content grid: stack vertically */
+  /* Content grid: stack */
   .content-grid { grid-template-columns: 1fr; gap: 14px; }
   .settings-grid { grid-template-columns: 1fr; }
 
-  /* Cards: less padding */
-  .card { padding: 16px 16px; }
+  /* Cards */
+  .card { padding: 16px; border-radius: 12px; }
 
-  /* Tables: horizontal scroll wrapper */
-  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0 -16px; padding: 0 16px; }
-  .table { min-width: 640px; }
-  .table th, .table td { padding: 11px 12px; font-size: 12.5px; }
+  /* Tables become vertical cards */
+  .table-wrap { overflow: visible; margin: 0; padding: 0; border-radius: 12px; }
+  .table { display: block; min-width: 0; background: transparent; border: none; border-radius: 0; }
+  .table thead { display: none; }
+  .table tbody { display: block; }
+  .table tr {
+    display: block;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 10px;
+  }
+  .table tr:hover td { background: transparent; }
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 0;
+    border: none;
+    font-size: 13px;
+    gap: 12px;
+  }
+  .table td:first-child {
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border-soft);
+    font-size: 14.5px;
+  }
+  .table td:first-child strong { font-size: 14.5px; }
+  .table td:not(:first-child):before {
+    content: attr(data-label);
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
 
-  /* Agenda: horizontal scroll */
-  .agenda-grid { overflow-x: auto; }
-  .agenda-header, .agenda-row { min-width: 580px; }
-  .agenda-header > div, .agenda-time { font-size: 10.5px; padding: 10px 8px; }
-  .appt-name { font-size: 11.5px; }
-  .appt-service { font-size: 10px; }
+  /* Agenda: horizontal scroll preserved (it's inherently 2D) */
+  .agenda-grid { overflow-x: auto; border-radius: 12px; -webkit-overflow-scrolling: touch; }
+  .agenda-header, .agenda-row { min-width: 520px; }
+  .agenda-header > div, .agenda-time { font-size: 11px; padding: 10px 8px; }
+  .appt-name { font-size: 12px; }
+  .appt-service { font-size: 10.5px; }
 
-  /* Search row: stack */
+  /* Search input and filters */
   .search-row { flex-wrap: wrap; gap: 8px; }
-  .search-input { width: 100%; flex: 1 1 100%; }
-  .filter-chip { font-size: 11px; padding: 6px 12px; }
+  .search-input { width: 100%; flex: 1 1 100%; min-height: 44px; font-size: 14px; }
+  .filter-chip { font-size: 12px; padding: 8px 14px; min-height: 36px; display: inline-flex; align-items: center; }
 
-  /* Client header: stack */
+  /* Client header: vertical */
   .client-header {
     flex-direction: column;
     align-items: flex-start;
-    padding: 18px 18px;
-    gap: 14px;
+    padding: 16px;
+    gap: 12px;
   }
   .client-meta { flex-direction: column; gap: 4px; font-size: 12px; }
-  .avatar { width: 54px; height: 54px; font-size: 18px; }
+  .avatar { width: 56px; height: 56px; font-size: 18px; }
 
-  /* Action bar: wrap buttons */
-  .action-bar { gap: 6px; }
-  .action-btn { font-size: 11.5px; padding: 8px 11px; }
+  /* Action bar: grid for touch-friendly buttons */
+  .action-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .action-bar .action-btn {
+    font-size: 12px;
+    padding: 12px 10px;
+    min-height: 44px;
+    justify-content: center;
+    text-align: center;
+  }
+  .action-bar .action-btn.primary { grid-column: span 2; }
 
-  /* Treatment grid: 1 column on phone */
+  /* Treatment cards */
   .treatment-grid { grid-template-columns: 1fr; gap: 10px; }
+  .treatment-card { padding: 14px 16px; }
 
-  /* Photo grid: 2 cols instead of 4 */
+  /* Photo grid */
   .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
-  /* Buttons */
-  .btn { font-size: 12.5px; padding: 8px 14px; }
+  /* Buttons touch-friendly */
+  .btn { font-size: 13px; padding: 10px 16px; min-height: 40px; }
 
   /* Session items */
-  .session { gap: 10px; padding: 10px 0; }
-  .session-title { font-size: 12.5px; }
-  .session-meta { font-size: 11px; }
-  .session-date { min-width: 46px; padding: 6px 10px; }
-  .session-date .day { font-size: 16px; }
+  .session { gap: 10px; padding: 12px 0; }
+  .session-title { font-size: 13px; line-height: 1.35; }
+  .session-meta { font-size: 11.5px; margin-top: 3px; }
+  .session-date { min-width: 48px; padding: 8px 10px; }
+  .session-date .day { font-size: 17px; }
 
-  /* Settings sections */
-  .settings-header { padding: 14px 18px; font-size: 11px; }
-  .settings-body { padding: 14px 18px; }
-  .role-row { flex-wrap: wrap; gap: 8px; }
+  /* Settings */
+  .settings-header { padding: 14px 16px; font-size: 11px; }
+  .settings-body { padding: 14px 16px; }
+  .role-row { flex-wrap: wrap; gap: 8px; padding: 12px 0; }
 
   /* Badges */
-  .badge { font-size: 9.5px; padding: 4px 10px; }
+  .badge { font-size: 10px; padding: 4px 10px; }
 
   /* Next appointment */
-  .next-appt { padding: 16px 18px; }
-  .next-appt-date { font-size: 16px; }
+  .next-appt { padding: 16px 18px; border-radius: 12px; }
+  .next-appt-date { font-size: 17px; }
 
   /* Alerts */
-  .alert { padding: 11px 13px; font-size: 12.5px; }
-  .alert-title { font-size: 12.5px; }
+  .alert { padding: 12px 14px; font-size: 13px; border-radius: 10px; }
+  .alert-title { font-size: 13px; }
   .alert-text { font-size: 11.5px; }
 
-  /* Chart smaller */
+  /* Chart */
   .chart-box { height: 160px; padding: 12px; }
 
-  /* Footer */
-  .stryv-footer { font-size: 10.5px; padding: 12px 16px; line-height: 1.5; }
+  /* Footer above bottom tabs */
+  .stryv-footer { font-size: 11px; padding: 14px 16px; line-height: 1.5; margin-bottom: 0; }
 
-  /* Modals: full-width with proper padding */
-  .modal-overlay { padding: 10px; align-items: flex-start; padding-top: 20px; }
-  .modal { max-width: 100%; width: 100%; max-height: 92vh; border-radius: 14px; }
-  .modal-header { padding: 16px 18px; }
-  .modal-title { font-size: 15px; }
-  .modal-subtitle { font-size: 11px; }
-  .modal-body { padding: 16px 18px; }
-  .modal-footer { padding: 12px 18px; flex-wrap: wrap; gap: 8px; }
-  .modal-footer .action-btn { flex: 1; min-width: 100px; text-align: center; justify-content: center; }
+  /* Hide sidebar by default on mobile - use bottom tabs instead */
+  .sidebar { display: none; }
+  .sidebar.open { display: block; left: 0; }
 
-  /* Signature area smaller */
-  .signature-area { height: 140px; }
-  .signature-clear { font-size: 10px; padding: 3px 8px; top: 6px; right: 6px; }
+  /* Hide user badge on mobile (already in header) */
+  .sidebar .user-badge, .sidebar .role-switcher { display: none; }
 
-  /* PDF preview smaller */
-  .pdf-preview { padding: 14px 16px; font-size: 10.5px; max-height: 220px; }
-  .pdf-preview h4 { font-size: 12px; }
-  .pdf-preview .pdf-header .brand { font-size: 13px; letter-spacing: 4px; }
-
-  /* WhatsApp container fits */
-  .whatsapp-container { padding: 14px 10px; }
-  .whatsapp-bubble { max-width: 92%; font-size: 12px; }
-
-  /* Pay link box wraps */
-  .pay-link-box { flex-wrap: wrap; padding: 12px; }
-  .pay-link-url { font-size: 10.5px; }
-
-  /* Product pills wrap better */
-  .product-pill { font-size: 10.5px; padding: 4px 9px; }
-
-  /* Note fields readable */
-  .note-field-value { font-size: 12px; padding: 9px 11px; }
-
-  /* Statement rows stack on very small screens */
-  .statement-row { flex-wrap: wrap; gap: 6px; }
-  .statement-total { flex-wrap: wrap; gap: 6px; font-size: 12.5px; }
-
-  /* Role switcher comfortable */
-  .role-switcher { padding: 8px 18px 12px; }
-  .role-switcher-select { padding: 9px 10px; font-size: 12.5px; }
-
-  /* Hamburger button positioned to avoid overlap */
-  .mobile-menu-toggle {
-    top: 10px; left: 10px;
-    width: 40px; height: 40px;
-    font-size: 17px;
+  /* Modals: full-width, sheet-style from bottom */
+  .modal-overlay {
+    padding: 0;
+    align-items: flex-end;
+  }
+  .modal {
+    max-width: 100%;
+    width: 100%;
+    max-height: 94vh;
+    border-radius: 18px 18px 0 0;
+    animation: modalSlideUp 0.25s ease-out;
+  }
+  @keyframes modalSlideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .modal-header { padding: 16px 18px; position: sticky; top: 0; background: white; z-index: 10; border-radius: 18px 18px 0 0; }
+  .modal-title { font-size: 15.5px; line-height: 1.3; }
+  .modal-subtitle { font-size: 11.5px; }
+  .modal-close { width: 34px; height: 34px; font-size: 18px; }
+  .modal-body { padding: 18px; }
+  .modal-footer {
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    flex-direction: column-reverse;
+    gap: 8px;
+    position: sticky;
+    bottom: 0;
+  }
+  .modal-footer .action-btn {
+    width: 100%;
+    min-height: 46px;
+    justify-content: center;
+    font-size: 14px;
   }
 
-  /* Prevent user badge from crowding */
-  .user-badge { margin: 24px 20px 20px; }
+  /* Signature area */
+  .signature-area { height: 150px; }
+  .signature-clear { font-size: 11px; padding: 5px 10px; top: 8px; right: 8px; }
 
-  /* Top actions: 2 per row at most */
-  .top-actions { gap: 6px; }
-  .top-actions .btn { flex: 1 1 auto; min-width: 120px; justify-content: center; }
+  /* PDF preview */
+  .pdf-preview { padding: 16px; font-size: 11px; max-height: 240px; }
+  .pdf-preview h4 { font-size: 12.5px; }
+  .pdf-preview .pdf-header .brand { font-size: 14px; letter-spacing: 5px; }
 
-  /* Chart bar labels don't overflow */
-  .chart-bar::after { font-size: 9px; bottom: -18px; }
+  /* WhatsApp bubble */
+  .whatsapp-container { padding: 14px 10px; border-radius: 12px; }
+  .whatsapp-bubble { max-width: 90%; font-size: 12.5px; padding: 10px 12px; }
 
-  /* Client name in tables doesn't cramp */
-  .table td strong { font-weight: 600; }
-  .avatar-sm { width: 28px; height: 28px; font-size: 10.5px; margin-right: 6px; }
+  /* Pay link */
+  .pay-link-box { flex-wrap: nowrap; padding: 12px; gap: 10px; }
+  .pay-link-icon { width: 40px; height: 40px; font-size: 16px; }
+  .pay-link-url { font-size: 10.5px; word-break: break-all; }
+
+  /* Product pills */
+  .product-pill { font-size: 11px; padding: 5px 10px; margin: 3px 4px 3px 0; }
+
+  /* Note fields */
+  .note-field-value { font-size: 12.5px; padding: 11px 13px; }
+
+  /* Statement rows: stack cleanly */
+  .statement-row {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 14px 0;
+  }
+  .statement-row > div:first-child { flex: 1 1 100%; }
+  .statement-row > div:last-child { flex: 0 0 auto; text-align: right; }
+  .statement-total { flex-wrap: wrap; font-size: 13px; padding: 14px; }
+
+  /* Report bars */
+  .report-bar { margin-bottom: 12px; }
+  .report-bar-header { font-size: 12px; }
 }
 
 /* ============ TABLET ============ */
@@ -652,6 +807,22 @@ body.role-recepcion .hide-recepcion { display: none !important; }
 </style>
 </head>
 <body>
+
+<!-- Mobile header (app-style, visible only on mobile) -->
+<div class="mobile-header">
+  <div class="mobile-header-brand">Marien</div>
+  <div class="mobile-header-user">
+    <strong id="mobile-user-name">Marien</strong>
+    <span id="mobile-user-role">Administración</span>
+  </div>
+</div>
+
+<!-- Mobile role switcher pills (visible only on mobile) -->
+<div class="mobile-role-bar">
+  <button class="mobile-role-pill active" onclick="changeRole('admin')">Marien · Admin</button>
+  <button class="mobile-role-pill" onclick="changeRole('recepcion')">Recepción</button>
+  <button class="mobile-role-pill" onclick="changeRole('terapeuta')">Alejandra · Terapeuta</button>
+</div>
 
 <button class="mobile-menu-toggle" onclick="toggleSidebar()" aria-label="Menú">☰</button>
 <div class="sidebar-overlay" onclick="toggleSidebar()"></div>
@@ -866,15 +1037,15 @@ body.role-recepcion .hide-recepcion { display: none !important; }
       <table class="table">
         <thead><tr><th>Clienta</th><th>Última sesión</th><th>Próxima cita</th><th>Paquete activo</th><th>Total sesiones</th><th>Estado</th></tr></thead>
         <tbody>
-          <tr onclick="showView('expediente')"><td><span class="avatar-sm">LG</span><strong>Laura Gómez Hernández</strong></td><td>10 abr 2026</td><td>24 abr · 14:00</td><td>Radiofrecuencia 5/6</td><td>8</td><td><span class="badge badge-terracota">Vigente</span></td></tr>
-          <tr><td><span class="avatar-sm">MR</span><strong>Marcela Ruiz</strong></td><td>17 abr 2026</td><td>24 abr · 15:00</td><td>Limpieza Acné 3/5</td><td>12</td><td><span class="badge badge-success">Activa</span></td></tr>
-          <tr><td><span class="avatar-sm">SM</span><strong>Silvia Méndez</strong></td><td>—</td><td>24 abr · 16:00</td><td>—</td><td>0</td><td><span class="badge badge-warning">Nueva</span></td></tr>
-          <tr><td><span class="avatar-sm">AP</span><strong>Ana Patricia Vázquez</strong></td><td>15 abr 2026</td><td>24 abr · 17:00</td><td>Dermapen 4/6</td><td>6</td><td><span class="badge badge-success">Activa</span></td></tr>
-          <tr><td><span class="avatar-sm">DT</span><strong>Daniela Torres</strong></td><td>24 abr 2026</td><td>—</td><td>—</td><td>14</td><td><span class="badge badge-terracota">Cumpleaños</span></td></tr>
-          <tr><td><span class="avatar-sm">FC</span><strong>Fernanda Castro</strong></td><td>24 abr 2026</td><td>08 may · 10:00</td><td>Drenaje Linfático 2/8</td><td>3</td><td><span class="badge badge-success">Activa</span></td></tr>
-          <tr><td><span class="avatar-sm">RL</span><strong>Regina López</strong></td><td>24 abr 2026</td><td>02 may · 11:00</td><td>Rejuvenecimiento 1/5</td><td>1</td><td><span class="badge badge-warning">Cobro pendiente</span></td></tr>
-          <tr><td><span class="avatar-sm">XO</span><strong>Ximena Ortiz</strong></td><td>24 abr 2026</td><td>30 abr · 11:00</td><td>—</td><td>5</td><td><span class="badge badge-success">Activa</span></td></tr>
-          <tr><td><span class="avatar-sm">BR</span><strong>Beatriz Ramírez</strong></td><td>24 abr 2026</td><td>—</td><td>—</td><td>9</td><td><span class="badge badge-success">Activa</span></td></tr>
+          <tr onclick="showView('expediente')"><td><span class="avatar-sm">LG</span><strong>Laura Gómez Hernández</strong></td><td data-label="Última">10 abr 2026</td><td data-label="Próxima">24 abr · 14:00</td><td data-label="Paquete">Radiofrecuencia 5/6</td><td data-label="Sesiones">8</td><td data-label="Estado"><span class="badge badge-terracota">Vigente</span></td></tr>
+          <tr><td><span class="avatar-sm">MR</span><strong>Marcela Ruiz</strong></td><td data-label="Última">17 abr 2026</td><td data-label="Próxima">24 abr · 15:00</td><td data-label="Paquete">Limpieza Acné 3/5</td><td data-label="Sesiones">12</td><td data-label="Estado"><span class="badge badge-success">Activa</span></td></tr>
+          <tr><td><span class="avatar-sm">SM</span><strong>Silvia Méndez</strong></td><td data-label="Última">—</td><td data-label="Próxima">24 abr · 16:00</td><td data-label="Paquete">—</td><td data-label="Sesiones">0</td><td data-label="Estado"><span class="badge badge-warning">Nueva</span></td></tr>
+          <tr><td><span class="avatar-sm">AP</span><strong>Ana Patricia Vázquez</strong></td><td data-label="Última">15 abr 2026</td><td data-label="Próxima">24 abr · 17:00</td><td data-label="Paquete">Dermapen 4/6</td><td data-label="Sesiones">6</td><td data-label="Estado"><span class="badge badge-success">Activa</span></td></tr>
+          <tr><td><span class="avatar-sm">DT</span><strong>Daniela Torres</strong></td><td data-label="Última">24 abr 2026</td><td data-label="Próxima">—</td><td data-label="Paquete">—</td><td data-label="Sesiones">14</td><td data-label="Estado"><span class="badge badge-terracota">Cumpleaños</span></td></tr>
+          <tr><td><span class="avatar-sm">FC</span><strong>Fernanda Castro</strong></td><td data-label="Última">24 abr 2026</td><td data-label="Próxima">08 may · 10:00</td><td data-label="Paquete">Drenaje Linfático 2/8</td><td data-label="Sesiones">3</td><td data-label="Estado"><span class="badge badge-success">Activa</span></td></tr>
+          <tr><td><span class="avatar-sm">RL</span><strong>Regina López</strong></td><td data-label="Última">24 abr 2026</td><td data-label="Próxima">02 may · 11:00</td><td data-label="Paquete">Rejuvenecimiento 1/5</td><td data-label="Sesiones">1</td><td data-label="Estado"><span class="badge badge-warning">Cobro pendiente</span></td></tr>
+          <tr><td><span class="avatar-sm">XO</span><strong>Ximena Ortiz</strong></td><td data-label="Última">24 abr 2026</td><td data-label="Próxima">30 abr · 11:00</td><td data-label="Paquete">—</td><td data-label="Sesiones">5</td><td data-label="Estado"><span class="badge badge-success">Activa</span></td></tr>
+          <tr><td><span class="avatar-sm">BR</span><strong>Beatriz Ramírez</strong></td><td data-label="Última">24 abr 2026</td><td data-label="Próxima">—</td><td data-label="Paquete">—</td><td data-label="Sesiones">9</td><td data-label="Estado"><span class="badge badge-success">Activa</span></td></tr>
         </tbody>
       </table>
       </div>
@@ -957,21 +1128,21 @@ body.role-recepcion .hide-recepcion { display: none !important; }
             <div class="card-header"><div class="card-title">Estado de cuenta</div><div class="card-action">Historial completo →</div></div>
             <div class="statement-row">
               <div>
-                <div style="font-weight: 600;">Paquete Facial Premium (10 sesiones)</div>
-                <div style="color: var(--text-soft); font-size: 11.5px;">Vendido 10 feb 2026 · 6 de 10 usadas</div>
+                <div style="font-weight: 600;">Paquete Rejuvenecimiento Facial (5 sesiones)</div>
+                <div style="color: var(--text-soft); font-size: 11.5px;">Vendido 10 feb 2026 · 3 de 5 usadas</div>
               </div>
               <div style="text-align: right;">
-                <div style="font-weight: 600;">$10,000</div>
+                <div style="font-weight: 600;">$3,500</div>
                 <span class="badge badge-success">Pagado</span>
               </div>
             </div>
             <div class="statement-row">
               <div>
-                <div style="font-weight: 600;">Paquete Radiofrecuencia (6 sesiones)</div>
+                <div style="font-weight: 600;">Paquete Radiofrecuencia Fraccionada (6 sesiones)</div>
                 <div style="color: var(--text-soft); font-size: 11.5px;">Vendido 14 feb 2026 · 5 de 6 usadas</div>
               </div>
               <div style="text-align: right;">
-                <div style="font-weight: 600;">$4,200</div>
+                <div style="font-weight: 600;">$9,000</div>
                 <span class="badge badge-success">Pagado</span>
               </div>
             </div>
@@ -987,7 +1158,7 @@ body.role-recepcion .hide-recepcion { display: none !important; }
             </div>
             <div class="statement-total">
               <div>Total pagado · Saldo pendiente</div>
-              <div>$14,200 · <span style="color: #8a6a20;">$890</span></div>
+              <div>$12,500 · <span style="color: #8a6a20;">$890</span></div>
             </div>
             <button class="action-btn primary" style="width: 100%; margin-top: 12px;" onclick="openModal('pay-link')">$ Generar link de pago</button>
           </div>
@@ -1051,12 +1222,12 @@ body.role-recepcion .hide-recepcion { display: none !important; }
       <table class="table">
         <thead><tr><th>Clienta</th><th>Paquete</th><th>Progreso</th><th>Vencimiento</th><th>Monto</th><th>Estado</th></tr></thead>
         <tbody>
-          <tr><td><span class="avatar-sm">LG</span><strong>Laura Gómez</strong></td><td>Radiofrecuencia Fraccionada 6 sesiones</td><td><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 83%; background: var(--warning); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: #8a6a20; font-weight: 600;">5/6</span></div></td><td style="color: #8a6a20; font-weight: 600;">15 may 2026</td><td>$9,000</td><td><span class="badge badge-warning">Por vencer</span></td></tr>
-          <tr><td><span class="avatar-sm">LG</span><strong>Laura Gómez</strong></td><td>5 Sesiones Rejuvenecimiento Facial</td><td><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 60%; background: var(--terracota); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: var(--terracota); font-weight: 600;">3/5</span></div></td><td>30 jul 2026</td><td>$3,500</td><td><span class="badge badge-terracota">Vigente</span></td></tr>
-          <tr><td><span class="avatar-sm">MR</span><strong>Marcela Ruiz</strong></td><td>Limpieza Acné 5 sesiones</td><td><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 60%; background: var(--terracota); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: var(--terracota); font-weight: 600;">3/5</span></div></td><td>20 jun 2026</td><td>$3,600</td><td><span class="badge badge-success">Activo</span></td></tr>
-          <tr><td><span class="avatar-sm">AP</span><strong>Ana Patricia</strong></td><td>Dermapen 6 sesiones</td><td><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 66%; background: var(--warning); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: #8a6a20; font-weight: 600;">4/6</span></div></td><td style="color: #8a6a20; font-weight: 600;">10 may 2026</td><td>$6,000</td><td><span class="badge badge-warning">Por vencer</span></td></tr>
-          <tr><td><span class="avatar-sm">FC</span><strong>Fernanda Castro</strong></td><td>Drenaje Linfático 8 sesiones</td><td><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 25%; background: var(--terracota); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: var(--terracota); font-weight: 600;">2/8</span></div></td><td>15 ago 2026</td><td>$4,500</td><td><span class="badge badge-success">Activo</span></td></tr>
-          <tr><td><span class="avatar-sm">RL</span><strong>Regina López</strong></td><td>Tratamiento firmeza + sculp 8 sesiones</td><td><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 12%; background: var(--terracota); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: var(--terracota); font-weight: 600;">1/8</span></div></td><td>24 oct 2026</td><td>$4,000</td><td><span class="badge badge-warning">Cobro pendiente</span></td></tr>
+          <tr><td><span class="avatar-sm">LG</span><strong>Laura Gómez</strong></td><td data-label="Paquete">Radiofrecuencia Fraccionada 6 sesiones</td><td data-label="Progreso"><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 83%; background: var(--warning); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: #8a6a20; font-weight: 600;">5/6</span></div></td><td style="color: #8a6a20; font-weight: 600;" data-label="Vence">15 may 2026</td><td data-label="Monto">$9,000</td><td data-label="Estado"><span class="badge badge-warning">Por vencer</span></td></tr>
+          <tr><td><span class="avatar-sm">LG</span><strong>Laura Gómez</strong></td><td data-label="Paquete">5 Sesiones Rejuvenecimiento Facial</td><td data-label="Progreso"><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 60%; background: var(--terracota); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: var(--terracota); font-weight: 600;">3/5</span></div></td><td data-label="Vence">30 jul 2026</td><td data-label="Monto">$3,500</td><td data-label="Estado"><span class="badge badge-terracota">Vigente</span></td></tr>
+          <tr><td><span class="avatar-sm">MR</span><strong>Marcela Ruiz</strong></td><td data-label="Paquete">Limpieza Acné 5 sesiones</td><td data-label="Progreso"><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 60%; background: var(--terracota); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: var(--terracota); font-weight: 600;">3/5</span></div></td><td data-label="Vence">20 jun 2026</td><td data-label="Monto">$3,600</td><td data-label="Estado"><span class="badge badge-success">Activo</span></td></tr>
+          <tr><td><span class="avatar-sm">AP</span><strong>Ana Patricia</strong></td><td data-label="Paquete">Dermapen 6 sesiones</td><td data-label="Progreso"><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 66%; background: var(--warning); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: #8a6a20; font-weight: 600;">4/6</span></div></td><td style="color: #8a6a20; font-weight: 600;" data-label="Vence">10 may 2026</td><td data-label="Monto">$6,000</td><td data-label="Estado"><span class="badge badge-warning">Por vencer</span></td></tr>
+          <tr><td><span class="avatar-sm">FC</span><strong>Fernanda Castro</strong></td><td data-label="Paquete">Drenaje Linfático 8 sesiones</td><td data-label="Progreso"><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 25%; background: var(--terracota); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: var(--terracota); font-weight: 600;">2/8</span></div></td><td data-label="Vence">15 ago 2026</td><td data-label="Monto">$4,500</td><td data-label="Estado"><span class="badge badge-success">Activo</span></td></tr>
+          <tr><td><span class="avatar-sm">RL</span><strong>Regina López</strong></td><td data-label="Paquete">Tratamiento firmeza + sculp 8 sesiones</td><td data-label="Progreso"><div style="display: flex; align-items: center; gap: 8px;"><div style="flex: 1; background: var(--cream-light); border-radius: 4px; height: 6px;"><div style="width: 12%; background: var(--terracota); height: 100%; border-radius: 4px;"></div></div><span style="font-size: 11.5px; color: var(--terracota); font-weight: 600;">1/8</span></div></td><td data-label="Vence">24 oct 2026</td><td data-label="Monto">$4,000</td><td data-label="Estado"><span class="badge badge-warning">Cobro pendiente</span></td></tr>
         </tbody>
       </table>
       </div>
@@ -1069,10 +1240,10 @@ body.role-recepcion .hide-recepcion { display: none !important; }
         <div class="top-actions"><button class="btn btn-secondary">Historial completo</button><button class="btn btn-primary">＋ Registrar pago</button></div>
       </div>
       <div class="stats-row">
-        <div class="stat-card accent"><div class="stat-label">Cobrado hoy</div><div class="stat-value">$7,700</div><div class="stat-sub">11 transacciones</div></div>
-        <div class="stat-card"><div class="stat-label">Pendientes</div><div class="stat-value" style="color: #8a6a20;">$6,600</div><div class="stat-sub">3 cobros</div></div>
-        <div class="stat-card"><div class="stat-label">Cobrado esta semana</div><div class="stat-value">$38,400</div><div class="stat-sub">54 transacciones</div></div>
-        <div class="stat-card"><div class="stat-label">Cobrado este mes</div><div class="stat-value">$142,600</div><div class="stat-sub">203 transacciones</div></div>
+        <div class="stat-card accent"><div class="stat-label">Cobrado hoy</div><div class="stat-value">$9,400</div><div class="stat-sub">11 transacciones</div></div>
+        <div class="stat-card"><div class="stat-label">Pendientes</div><div class="stat-value" style="color: #8a6a20;">$4,700</div><div class="stat-sub">2 cobros</div></div>
+        <div class="stat-card"><div class="stat-label">Cobrado esta semana</div><div class="stat-value">$46,200</div><div class="stat-sub">54 transacciones</div></div>
+        <div class="stat-card"><div class="stat-label">Cobrado este mes</div><div class="stat-value">$178,500</div><div class="stat-sub">198 transacciones</div></div>
       </div>
       <div class="content-grid">
         <div>
@@ -1111,7 +1282,7 @@ body.role-recepcion .hide-recepcion { display: none !important; }
         <div class="top-actions"><button class="btn btn-secondary">◀ Mes anterior</button><button class="btn btn-secondary">Exportar PDF</button></div>
       </div>
       <div class="stats-row">
-        <div class="stat-card accent"><div class="stat-label">Ingresos del mes</div><div class="stat-value">$142,600</div><div class="stat-sub">↑ 12% vs. marzo</div></div>
+        <div class="stat-card accent"><div class="stat-label">Ingresos del mes</div><div class="stat-value">$178,500</div><div class="stat-sub">↑ 12% vs. marzo</div></div>
         <div class="stat-card"><div class="stat-label">Sesiones realizadas</div><div class="stat-value">203</div><div class="stat-sub">Promedio: 9/día</div></div>
         <div class="stat-card"><div class="stat-label">Tasa de retención</div><div class="stat-value">78%</div><div class="stat-sub">Clientas que regresaron</div></div>
         <div class="stat-card"><div class="stat-label">Ocupación promedio</div><div class="stat-value">64%</div><div class="stat-sub">3 cabinas · 8 hrs</div></div>
@@ -1126,7 +1297,7 @@ body.role-recepcion .hide-recepcion { display: none !important; }
               <div class="chart-bar" style="height: 68%;" data-label="Sem 3"></div>
               <div class="chart-bar" style="height: 88%;" data-label="Sem 4"></div>
             </div>
-            <div style="margin-top: 30px; font-size: 12px; color: var(--text-soft); text-align: center;">Semana con mejor desempeño: 22–28 abril · <strong>$38,400</strong></div>
+            <div style="margin-top: 30px; font-size: 12px; color: var(--text-soft); text-align: center;">Semana con mejor desempeño: 22–28 abril · <strong>$46,200</strong></div>
           </div>
           <div class="card">
             <div class="card-header"><div class="card-title">Tratamientos más vendidos</div></div>
@@ -1425,7 +1596,7 @@ body.role-recepcion .hide-recepcion { display: none !important; }
         <div style="font-size: 11px; color: #667781; text-align: center; margin-bottom: 12px; font-weight: 600;">Marien Skincare · +52 999 XXX XXXX</div>
         <div class="whatsapp-bubble">
           ¡Hola Laura! 🌸<br><br>
-          Te recordamos tu cita de <strong>Radiofrecuencia facial</strong> mañana <strong>miércoles 24 de abril a las 14:00 hrs</strong> con Alejandra.<br><br>
+          Te recordamos tu cita de <strong>Radiofrecuencia Fraccionada</strong> mañana <strong>miércoles 24 de abril a las 14:00 hrs</strong> con Alejandra.<br><br>
           📍 Marien Skincare, Mérida<br>
           ⏱ Duración: 1 hora<br><br>
           Si necesitas reagendar, responde a este mensaje o llámanos al 999-XXX-XXXX. ¡Te esperamos! ✨
@@ -1513,7 +1684,7 @@ body.role-recepcion .hide-recepcion { display: none !important; }
         <div style="font-size: 11px; color: #667781; text-align: center; margin-bottom: 12px; font-weight: 600;">Marien Skincare</div>
         <div class="whatsapp-bubble">
           Hola Laura 🌸<br><br>
-          Te recordamos que tu paquete de <strong>Radiofrecuencia facial</strong> vence el <strong>15 de mayo</strong> y aún te queda <strong>1 sesión pendiente</strong>.<br><br>
+          Te recordamos que tu paquete de <strong>Radiofrecuencia Fraccionada</strong> vence el <strong>15 de mayo</strong> y aún te queda <strong>1 sesión pendiente</strong>.<br><br>
           Te queremos invitar a agendarla esta semana para que aproveches al máximo tu inversión.<br><br>
           📅 Horarios disponibles:<br>
           • Lun 28 abr · 11:00<br>
@@ -1533,6 +1704,32 @@ body.role-recepcion .hide-recepcion { display: none !important; }
   Mockup preliminar del sistema — <strong>STRYV</strong> para Marien Skincare · La versión final se refina contigo durante los chequeos conjuntos.
 </div>
 
+<!-- Mobile bottom tab bar (visible only on mobile) -->
+<nav class="mobile-tabs" id="mobile-tabs">
+  <div class="mobile-tabs-grid">
+    <button class="mobile-tab active" data-view="dashboard" onclick="showView('dashboard')">
+      <span class="mobile-tab-icon">◉</span>
+      <span>Inicio</span>
+    </button>
+    <button class="mobile-tab" data-view="agenda" onclick="showView('agenda')">
+      <span class="mobile-tab-icon">◷</span>
+      <span>Agenda</span>
+    </button>
+    <button class="mobile-tab" data-view="clientas" onclick="showView('clientas')">
+      <span class="mobile-tab-icon">♡</span>
+      <span>Clientas</span>
+    </button>
+    <button class="mobile-tab hide-therapist" data-view="cobros" onclick="showView('cobros')">
+      <span class="mobile-tab-icon">$</span>
+      <span>Cobros</span>
+    </button>
+    <button class="mobile-tab" onclick="toggleSidebar()">
+      <span class="mobile-tab-icon">☰</span>
+      <span>Más</span>
+    </button>
+  </div>
+</nav>
+
 <script>
 function toggleSidebar() {
   document.getElementById('sidebar').classList.toggle('open');
@@ -1541,13 +1738,24 @@ function toggleSidebar() {
 function showView(name) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.mobile-tab').forEach(t => t.classList.remove('active'));
+
   var viewEl = document.getElementById('view-' + name);
   if (viewEl) viewEl.classList.add('active');
+
   var navEl = document.querySelector('.nav-item[data-view="' + name + '"]');
   if (navEl) navEl.classList.add('active');
   else if (name === 'expediente') {
     document.querySelector('.nav-item[data-view="clientas"]').classList.add('active');
   }
+
+  // Sync mobile tab bar
+  var tabEl = document.querySelector('.mobile-tab[data-view="' + name + '"]');
+  if (tabEl) tabEl.classList.add('active');
+  else if (name === 'expediente') {
+    document.querySelector('.mobile-tab[data-view="clientas"]').classList.add('active');
+  }
+
   if (window.innerWidth <= 768) {
     document.getElementById('sidebar').classList.remove('open');
     document.querySelector('.sidebar-overlay').classList.remove('active');
@@ -1570,23 +1778,46 @@ document.addEventListener('keydown', function(e) {
 function changeRole(role) {
   document.body.classList.remove('role-admin', 'role-recepcion', 'role-terapeuta');
   document.body.classList.add('role-' + role);
+
+  // Desktop sidebar user badge
   var name = document.getElementById('current-user-name');
   var subtitle = document.getElementById('current-user-role');
+  // Mobile header
+  var mName = document.getElementById('mobile-user-name');
+  var mRole = document.getElementById('mobile-user-role');
+  // Desktop dropdown
+  var select = document.getElementById('role-select');
+  // Agenda header
   var agendaHeader = document.querySelector('#view-agenda .agenda-header');
 
+  // Mobile role pills
+  document.querySelectorAll('.mobile-role-pill').forEach(p => p.classList.remove('active'));
+  var pillMap = { 'admin': 0, 'recepcion': 1, 'terapeuta': 2 };
+  var pills = document.querySelectorAll('.mobile-role-pill');
+  if (pills[pillMap[role]]) pills[pillMap[role]].classList.add('active');
+
   if (role === 'admin') {
-    name.textContent = 'Marien';
-    subtitle.textContent = 'Administración';
+    if (name) name.textContent = 'Marien';
+    if (subtitle) subtitle.textContent = 'Administración';
+    if (mName) mName.textContent = 'Marien';
+    if (mRole) mRole.textContent = 'Administración';
+    if (select) select.value = 'admin';
     if (agendaHeader) agendaHeader.innerHTML = '<div>Hora</div><div>Cabina 1 · Ana</div><div>Cabina 2 · Alejandra</div><div>Cabina 3 · Karla</div>';
   } else if (role === 'recepcion') {
-    name.textContent = 'Andrea';
-    subtitle.textContent = 'Recepción';
+    if (name) name.textContent = 'Andrea';
+    if (subtitle) subtitle.textContent = 'Recepción';
+    if (mName) mName.textContent = 'Andrea';
+    if (mRole) mRole.textContent = 'Recepción';
+    if (select) select.value = 'recepcion';
     if (agendaHeader) agendaHeader.innerHTML = '<div>Hora</div><div>Cabina 1 · Ana</div><div>Cabina 2 · Alejandra</div><div>Cabina 3 · Karla</div>';
   } else if (role === 'terapeuta') {
-    name.textContent = 'Alejandra';
-    subtitle.textContent = 'Terapeuta';
+    if (name) name.textContent = 'Alejandra';
+    if (subtitle) subtitle.textContent = 'Terapeuta';
+    if (mName) mName.textContent = 'Alejandra';
+    if (mRole) mRole.textContent = 'Terapeuta';
+    if (select) select.value = 'terapeuta';
     if (agendaHeader) agendaHeader.innerHTML = '<div>Hora</div><div>Cabina 1 · Ana</div><div>Mi cabina · Cabina 2</div><div>Cabina 3 · Karla</div>';
-    // if on a restricted view, redirect to dashboard
+    // If on a restricted view, redirect to dashboard
     var activeView = document.querySelector('.view.active');
     if (activeView && ['view-reportes', 'view-cobros', 'view-ajustes'].includes(activeView.id)) {
       showView('dashboard');
